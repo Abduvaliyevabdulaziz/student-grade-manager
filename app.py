@@ -40,9 +40,15 @@ def index():
 @app.route('/', methods=['POST'])
 def add_student():
     name = request.form['name']
-    grade = int(request.form['grade'])
-    students.append({'name': name, 'grade': grade})
-    return redirect('/')
+    grade = request.form['grade']
+    try:
+        grade = int(grade)
+        if not name or grade < 0 or grade > 100:
+            raise ValueError("Invalid input.")
+        students.append({'name': name, 'grade': grade})
+        return redirect('/')
+    except ValueError as e:
+        return f"Error: {e}"
 
 @app.route('/average_grade')
 def average_grade():
