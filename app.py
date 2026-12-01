@@ -30,9 +30,9 @@ def index():
                 </tr>
                 {% for student in students %}
                 <tr>
-                    <td>{{ student['id'] }}</td>
-                    <td>{{ student['name'] }}</td>
-                    <td>{{ student['grade'] }}</td>
+                    <td style="color: blue;">{{ student['id'] }}</td>
+                    <td style="color: green;">{{ student['name'] }}</td>
+                    <td style="color: red;">{{ student['grade'] }}</td>
                     <td><a href="/delete/{{ student['id'] }}">Delete</a></td>
                 </tr>
                 {% endfor %}
