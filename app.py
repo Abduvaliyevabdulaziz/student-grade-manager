@@ -1,4 +1,9 @@
 from flask import Flask, render_template_string, request, redirect
+from grades import (
+    average_grade as calculate_average_grade,
+    highest_grade as find_highest_grade,
+    parse_grade,
+)
 
 app = Flask(__name__)
 
@@ -46,8 +51,8 @@ def add_student():
     name = request.form['name']
     grade = request.form['grade']
     try:
-        grade = int(grade)
-        if not name or grade < 0 or grade > 100:
+        grade = parse_grade(grade)
+        if not name:
             raise ValueError("Invalid input.")
         students.append({'id': len(students) + 1, 'name': name, 'grade': grade})
         return redirect('/')
@@ -58,16 +63,15 @@ def add_student():
 def average_grade():
     if not students:
         return "No students registered."
-    total_grade = sum(student['grade'] for student in students)
-    average_grade = total_grade / len(students)
-    return f"Average Grade: {average_grade:.2f}"
+    grades = [student['grade'] for student in students]
+    return f"Average Grade: {calculate_average_grade(grades):.2f}"
 
 @app.route('/highest_grade')
 def highest_grade():
     if not students:
         return "No students registered."
-    highest_grade = max(student['grade'] for student in students)
-    return f"Highest Grade: {highest_grade}"
+    grades = [student['grade'] for student in students]
+    return f"Highest Grade: {find_highest_grade(grades)}"
 
 @app.route('/delete/<int:id>')
 def delete_student(id):
